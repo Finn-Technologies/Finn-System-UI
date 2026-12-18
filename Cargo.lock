@@ -115,7 +115,7 @@ dependencies = [
 [[package]]
 name = "finn-session-client"
 version = "0.0.4"
-source = "git+https://github.com/Finn-Technologies/FinnUI?rev=141735e4cd3f2d7aa0a34b78c204c4231b76e1fa#141735e4cd3f2d7aa0a34b78c204c4231b76e1fa"
+source = "git+https://github.com/Finn-Technologies/FinnUI?rev=4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac#4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac"
 
 [[package]]
 name = "finn-settings-rs"
@@ -128,7 +128,7 @@ dependencies = [
 [[package]]
 name = "finn-ui"
 version = "0.0.4-dev"
-source = "git+https://github.com/Finn-Technologies/FinnUI?rev=141735e4cd3f2d7aa0a34b78c204c4231b76e1fa#141735e4cd3f2d7aa0a34b78c204c4231b76e1fa"
+source = "git+https://github.com/Finn-Technologies/FinnUI?rev=4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac#4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac"
 dependencies = [
  "finn-session-client",
  "gdk-pixbuf",

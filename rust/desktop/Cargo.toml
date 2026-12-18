@@ -6,8 +6,8 @@ publish = false
 
 [dependencies]
 gtk = "0.18"
-finn-ui = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "141735e4cd3f2d7aa0a34b78c204c4231b76e1fa" }
-finn-session-client = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "141735e4cd3f2d7aa0a34b78c204c4231b76e1fa" }
+finn-ui = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac" }
+finn-session-client = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac" }
 libloading="0.9"
 serde_json="1"
 webkit2gtk={version="2.0.1",optional=true}
