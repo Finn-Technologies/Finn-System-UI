@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ['rust/desktop', 'rust/settings']
+members = ["rust/shell", "rust/desktop", "rust/settings"]
 
 [profile.release]
 opt-level = "s"
