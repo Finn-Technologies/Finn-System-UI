@@ -4,4 +4,4 @@ version="0.0.4-dev"
 edition="2021"
 [dependencies]
 gtk="0.18"
-finn-ui = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "4f81ac8d3f4cffd277170c8942387a2f8ba5a6ac" }
+finn-ui = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "0e0759fb80907403e943946026ec7fea3821dd48" }
