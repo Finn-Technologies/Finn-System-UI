@@ -1,0 +1,7 @@
+[package]
+name="finn-settings-rs"
+version="0.0.4-dev"
+edition="2021"
+[dependencies]
+gtk="0.18"
+finn-ui = { git = "https://github.com/Finn-Technologies/FinnUI", rev = "6d4696743a8eb68c2033c72a0a0aea00e8c422e0" }
