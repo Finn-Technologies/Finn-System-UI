@@ -10,10 +10,10 @@ path = "src/main.rs"
 
 [dependencies]
 gtk = "0.18"
-finn-ui = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "2a9e4ff87b98748e522dbe8480180e9daff70399" }
-finn-session-client = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "2a9e4ff87b98748e522dbe8480180e9daff70399" }
-finn-system = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "2a9e4ff87b98748e522dbe8480180e9daff70399" }
-finn-recovery = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "2a9e4ff87b98748e522dbe8480180e9daff70399" }
+finn-ui = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "a4a884cc88919d69ef6589240f2fe4e7beba3804" }
+finn-session-client = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "a4a884cc88919d69ef6589240f2fe4e7beba3804" }
+finn-system = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "a4a884cc88919d69ef6589240f2fe4e7beba3804" }
+finn-recovery = { git = "https://github.com/Finn-Technologies/FinnOS-SDK", rev = "a4a884cc88919d69ef6589240f2fe4e7beba3804" }
 
 [build-dependencies]
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
