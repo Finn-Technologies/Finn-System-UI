@@ -265,7 +265,7 @@ dependencies = [
 [[package]]
 name = "finn-recovery"
 version = "0.0.4-dev"
-source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=a4a884cc88919d69ef6589240f2fe4e7beba3804#a4a884cc88919d69ef6589240f2fe4e7beba3804"
+source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=d496f1fe5221d856ad9bd683dfe1117aaf4d517b#d496f1fe5221d856ad9bd683dfe1117aaf4d517b"
 dependencies = [
  "serde",
  "serde_json",
@@ -275,7 +275,7 @@ dependencies = [
 [[package]]
 name = "finn-session-client"
 version = "0.0.4"
-source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=a4a884cc88919d69ef6589240f2fe4e7beba3804#a4a884cc88919d69ef6589240f2fe4e7beba3804"
+source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=d496f1fe5221d856ad9bd683dfe1117aaf4d517b#d496f1fe5221d856ad9bd683dfe1117aaf4d517b"
 dependencies = [
  "libc",
 ]
@@ -303,7 +303,7 @@ dependencies = [
 [[package]]
 name = "finn-system"
 version = "0.0.4-dev"
-source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=a4a884cc88919d69ef6589240f2fe4e7beba3804#a4a884cc88919d69ef6589240f2fe4e7beba3804"
+source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=d496f1fe5221d856ad9bd683dfe1117aaf4d517b#d496f1fe5221d856ad9bd683dfe1117aaf4d517b"
 dependencies = [
  "serde",
 ]
@@ -311,7 +311,7 @@ dependencies = [
 [[package]]
 name = "finn-ui"
 version = "0.0.4-dev"
-source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=a4a884cc88919d69ef6589240f2fe4e7beba3804#a4a884cc88919d69ef6589240f2fe4e7beba3804"
+source = "git+https://github.com/Finn-Technologies/FinnOS-SDK?rev=d496f1fe5221d856ad9bd683dfe1117aaf4d517b#d496f1fe5221d856ad9bd683dfe1117aaf4d517b"
 dependencies = [
  "finn-session-client",
  "gtk",
