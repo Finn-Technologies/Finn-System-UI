@@ -117,7 +117,7 @@ QString category_for_app(const finn::App& app) {
     if (id == QLatin1String("terminal")) return QStringLiteral("Development");
     if (id == QLatin1String("notes") || id == QLatin1String("calculator")) return QStringLiteral("Productivity");
     if (id == QLatin1String("viewer") || id == QLatin1String("capture")) return QStringLiteral("Media");
-    if (id == QLatin1String("store") || id == QLatin1String("flourish")) return QStringLiteral("Internet");
+    if (id == QLatin1String("store") || id == QLatin1String("elaris")) return QStringLiteral("Internet");
     return QStringLiteral("Other");
 }
 
@@ -1027,7 +1027,6 @@ void ShellCorona::setupCatalogWatchers() {
         home + QStringLiteral("/.local/share/finn/macos"),
         home + QStringLiteral("/.local/share/finn/macos/Applications"),
         home + QStringLiteral("/.local/share/finn/ohos"),
-        home + QStringLiteral("/.local/share/finn/android"),
         home + QStringLiteral("/.local/share/finn/appimages"),
         home + QStringLiteral("/.local/share/finn/wine"),
         home + QStringLiteral("/.local/share/applications"),
@@ -1047,7 +1046,6 @@ void ShellCorona::setupCatalogWatchers() {
         QString::fromLatin1(finn::kCataloguePath),
         home + QLatin1Char('/') + QString::fromLatin1(finn::kUserWindowsConfRel),
         home + QLatin1Char('/') + QString::fromLatin1(finn::kUserOhosRegistryRel),
-        home + QLatin1Char('/') + QString::fromLatin1(finn::kUserAndroidRegistryRel),
         home + QLatin1Char('/') + QString::fromLatin1(finn::kWinePrefixRel) + QStringLiteral("/system.reg"),
         home + QLatin1Char('/') + QString::fromLatin1(finn::kWinePrefixRel) + QStringLiteral("/user.reg"),
     };
