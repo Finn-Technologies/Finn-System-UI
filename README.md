@@ -12,6 +12,8 @@ Adaptive shell, desktop overlay, and shared UI sources for [FinnOS](https://gith
 
 Also includes the production Qt Quick shell sources under `src/shell/`, shell SVG assets under `assets/icons/shell/`, `assets/apps.registry`, and `src/common/paths.hpp`.
 
+The terminal in the desktop preview uses Ctrl+Shift+C and Ctrl+Shift+V for the regular clipboard. Ctrl+C stays available to the foreground process.
+
 ## Build and Run
 
 Install Rust, `pkg-config`, and GTK 3 development files.

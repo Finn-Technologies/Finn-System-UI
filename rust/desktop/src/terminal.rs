@@ -107,6 +107,22 @@ fn start(panel: &Panel, status: &Label) -> Result<(), String> {
         }
         from_glib_none(raw)
     };
+    // VTE can bind Shift+Insert to the primary selection. Use the same
+    // regular clipboard as the toolbar, leaving Ctrl+C for the foreground job.
+    terminal.connect_key_press_event(move |widget, event| {
+        use gtk::gdk::{keys::constants, ModifierType as Mod};
+        let modifiers = event.state() & gtk::accelerator_get_default_mod_mask();
+        if modifiers != (Mod::CONTROL_MASK | Mod::SHIFT_MASK) {
+            return glib::Propagation::Proceed;
+        }
+        // SAFETY: this handler is connected only to the VTE widget created above.
+        match event.keyval() {
+            constants::V | constants::v => unsafe { (api.paste)(widget.as_ptr()) },
+            constants::C | constants::c => unsafe { (api.copy)(widget.as_ptr(), 1) },
+            _ => return glib::Propagation::Proceed,
+        }
+        glib::Propagation::Stop
+    });
     let bar = Panel::new(Orientation::Horizontal, 6);
     for title in ["Copy", "Paste"] {
         let button = Button::with_label(title);
@@ -185,13 +201,69 @@ pub fn page() -> Panel {
 #[ignore = "requires GTK display and VTE, starts the user's login shell"]
 fn launch_shell() {
     gtk::init().unwrap();
+    let context = glib::MainContext::default();
+    let display = gtk::gdk::Display::default().expect("GTK display unavailable");
+    let seat_deadline = std::time::Instant::now() + std::time::Duration::from_secs(2);
+    while std::time::Instant::now() < seat_deadline {
+        context.iteration(false);
+        display.sync();
+        if display.default_seat().is_some_and(|seat| {
+            seat.capabilities()
+                .contains(gtk::gdk::SeatCapabilities::KEYBOARD)
+                && seat.keyboard().is_some()
+        }) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    let seat = display
+        .default_seat()
+        .expect("GTK Wayland seat unavailable");
+    assert!(
+        seat.capabilities()
+            .contains(gtk::gdk::SeatCapabilities::KEYBOARD),
+        "GTK seat lacks keyboard capability: {:?}",
+        seat.capabilities()
+    );
+    assert!(seat.keyboard().is_some(), "GTK seat has no keyboard device");
+
+    let window = gtk::Window::new(gtk::WindowType::Toplevel);
+    window.set_title("Terminal");
+    window.set_default_size(800, 500);
     let panel = page();
     let status = panel.children()[0].clone().downcast::<Label>().unwrap();
-    let context = glib::MainContext::default();
+    window.add(&panel);
+    window.show_all();
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
     while status.text() == "Starting shell…" && std::time::Instant::now() < deadline {
         context.iteration(false);
         std::thread::sleep(std::time::Duration::from_millis(10));
     }
     assert!(status.text().starts_with('/'), "{}", status.text());
+
+    if let Some(sentinel) = std::env::var_os("FINN_TERMINAL_SENTINEL") {
+        let path = std::path::PathBuf::from(sentinel);
+        let wait = std::time::Instant::now() + std::time::Duration::from_secs(30);
+        while std::time::Instant::now() < wait {
+            context.iteration(false);
+            if std::fs::read_to_string(&path).is_ok_and(|text| text.trim() == "finn-seat-ok") {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+        let content = std::fs::read_to_string(&path)
+            .unwrap_or_else(|err| panic!("Sentinel {} missing: {err}", path.display()));
+        assert_eq!(content.trim(), "finn-seat-ok");
+        if let Ok(expected) = std::env::var("FINN_TERMINAL_EXPECT_COPY") {
+            let clipboard = gtk::Clipboard::get(&gtk::gdk::SELECTION_CLIPBOARD);
+            assert_eq!(clipboard.wait_for_text().as_deref(), Some(expected.as_str()));
+        }
+    }
+
+    window.close();
+    for _ in 0..10 {
+        context.iteration(false);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    display.sync();
 }
